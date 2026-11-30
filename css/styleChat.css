@@ -1,0 +1,426 @@
+body,
+.message,
+.chat-container {
+  display: flex;
+}
+
+body,
+.chat-container {
+  flex-direction: column;
+}
+
+body {
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+.video-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.video-background video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(22px);
+  transform: scale(1.1);
+}
+
+.chat-container {
+  background-color: #3660d47e;
+  height: 100vh;
+  margin-left: 140px;
+  padding: 16px 24px;
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.chat-container::before {
+  content: "BlewIt";
+  align-self: flex-start;
+  height: 40px;
+  line-height: 40px;
+  padding-left: 52px;
+  margin-bottom: 12px;
+  background: url(../files/Bilder/BlewItLogoSuperFinalVersionNotReallyV3.2FinalDesignMaybeNotFinalButItIs.png)
+    left center / 40px 40px no-repeat;
+  font-family: monospace;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+#meddelanden {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-bottom: 12px;
+  padding-right: 6px;
+  box-sizing: border-box;
+}
+
+#meddelanden > :first-child {
+  margin-top: auto;
+}
+
+.message {
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  padding: 6px 4px;
+  box-sizing: border-box;
+  font-family: monospace;
+  flex-shrink: 0;
+}
+
+.pfp:hover {
+  transform: translateY(-3px) rotate(-6deg);
+}
+
+.message-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+}
+
+.message-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.timestamp {
+  font-size: 0.75rem;
+  color: #333;
+}
+
+.pfp {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: url(../files/Bilder/BlewItLogoSuperFinalVersionNotReallyV3.2FinalDesignMaybeNotFinalButItIs.png)
+    center / cover no-repeat;
+  box-shadow: 0 0 0 3px #ffffff;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.message-text {
+  margin: 0;
+  max-width: min(700px, 100%);
+  padding: 12px 18px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border-radius: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #1c1c1c;
+  font-size: 1rem;
+  font-weight: normal;
+}
+
+.cloud-text {
+  font-family: "Baloo 2", cursive;
+  font-size: large;
+  letter-spacing: 1px;
+  color: #030303;
+  text-shadow:
+    0 2px 3px rgba(100, 160, 200, 0.15),
+    0 4px 8px rgba(70, 130, 180, 0.2),
+    0 0 12px rgba(255, 255, 255, 0.5);
+}
+
+#chatt-form {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  column-gap: 12px;
+  width: 100%;
+}
+
+#text-input {
+  display: block;
+  width: 100%;
+  height: 56px;
+  min-height: 56px;
+  max-height: 200px;
+  padding: 17px 20px;
+  box-sizing: border-box;
+  resize: none;
+  border: 1px solid #d0d7e2;
+  border-radius: 16px;
+  outline: none;
+  font-family: monospace;
+  font-size: 1rem;
+}
+
+#submit {
+  position: relative;
+  isolation: isolate;
+  align-self: end;
+  height: 40px;
+  margin: 0 6px 4px;
+  padding: 4px 0 0;
+  border: none;
+  border-radius: 999px;
+  background: #ffffff;
+  font-family: monospace;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #3660d4;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+#submit::before,
+#submit::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+#submit::before {
+  width: 46px;
+  height: 46px;
+  top: -18px;
+  left: 20px;
+}
+
+#submit::after {
+  width: 34px;
+  height: 34px;
+  top: -10px;
+  right: 18px;
+}
+
+#submit:hover {
+  transform: translateY(-3px);
+}
+
+#submit:active {
+  transform: translateY(2px);
+}
+
+#charCount {
+  grid-column: 1 / -1;
+  margin: 6px 8px 0 0;
+  text-align: right;
+  font-size: 0.9rem;
+}
+
+#meddelanden,
+#text-input {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.65) transparent;
+}
+
+.top-left-controls {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 140px;
+  height: 100vh;
+  padding: 20px 0;
+  box-sizing: border-box;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  background: rgba(54, 96, 212, 0.75);
+  border-right: 4px solid #ffffff;
+}
+
+.settings-wrapper {
+  position: relative;
+  font-family: "Baloo 2", cursive;
+}
+
+.settings-control,
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+#settings-btn {
+  background: url(../files/Bilder/BlewItLogoSuperFinalVersionNotReallyV3.2FinalDesignMaybeNotFinalButItIs.png)
+    center / 50px 50px no-repeat;
+}
+
+#profile-btn {
+  background: url(../files/Bilder/blewitDarkmodeInverted.png) center / 50px 50px
+    no-repeat;
+}
+
+#settings-btn,
+#profile-btn {
+  padding: 0;
+  display: block;
+  width: 50px;
+  height: 50px;
+  border: none;
+  outline: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.09s ease-in-out;
+}
+
+#settings-btn:hover,
+#profile-btn:hover {
+  transform: scale(1.08) rotate(-6deg);
+}
+
+#settings-btn:focus-visible,
+#profile-btn:focus-visible {
+  box-shadow: 0 0 0 4px #ffffff;
+}
+
+#settings-text,
+#profile-text {
+  margin: 0;
+  font-family: "Baloo 2", cursive;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  user-select: none;
+}
+
+#settings-dropdown {
+  position: absolute;
+  top: 0;
+  left: 100px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 180px;
+  color: #030303;
+}
+
+#settings-dropdown.hidden {
+  display: none;
+}
+
+#bg-color-picker {
+  width: 100%;
+  height: 36px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: transparent;
+}
+
+#bg-opacity-slider {
+  width: 100%;
+  cursor: pointer;
+}
+
+.chat-container.dark-bg .message-header *,
+.chat-container.dark-bg #charCount {
+  color: #ffffff;
+  text-shadow: none;
+}
+
+.chat-container.very-light-bg::before {
+  color: #030303;
+}
+
+.top-left-controls.light-bar #settings-text,
+.top-left-controls.light-bar #profile-text {
+  color: #030303;
+  text-shadow: none;
+}
+
+.menu {
+  position: relative;
+}
+
+.menu summary {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: url(../files/Bilder/blewItInverted.png) center / cover no-repeat;
+  list-style: none;
+  cursor: pointer;
+  transition: transform 0.09s ease-in-out;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu summary:hover {
+  transform: scale(1.08) rotate(-6deg);
+}
+
+.menu-dropdown {
+  position: absolute;
+  top: 0;
+  left: 100px;
+  min-width: 180px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  font-family: monospace;
+  color: #030303;
+}
+
+.menu-dropdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.menu-dropdown #settings-text,
+.menu-dropdown #profile-text {
+  color: #030303;
+  text-shadow: none;
+}
+
+.menu-dropdown #settings-dropdown {
+  position: static;
+  margin-top: 10px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.chat-container #charCount.maxed {
+  justify-self: end;
+  padding: 3px 12px;
+  background: #ffffff;
+  border-radius: 999px;
+  color: #c62828;
+  text-shadow: none;
+}
+
+#charCount.maxed::before {
+  content: "Max antal tecken! ";
+}
