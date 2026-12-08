@@ -35,11 +35,11 @@ if (isset($_POST['submit'])) {
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
 
     <script>
-    if (localStorage.getItem("theme") !== "light") {
-        document.documentElement.classList.add("dark-theme");
-    } else {
-        document.documentElement.classList.add("light-theme");
-    }
+        if (localStorage.getItem("theme") !== "light") {
+            document.documentElement.classList.add("dark-theme");
+        } else {
+            document.documentElement.classList.add("light-theme");
+        }
     </script>
 
 </head>
@@ -48,9 +48,9 @@ if (isset($_POST['submit'])) {
     <div id="page-transition"></div>
 
     <div class="video-background">
-    <video id="background-video" autoplay muted loop playsinline>
-    <source src="" type="video/mp4">
-    </video>
+        <video id="background-video" autoplay muted loop playsinline>
+            <source src="" type="video/mp4">
+        </video>
     </div>
 
     <h2 class="signup-title" id="cloud-text">Login</h2>

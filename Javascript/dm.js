@@ -1,8 +1,8 @@
-const form = document.getElementById("chatt-form");
+const dmForm = document.getElementById("chatt-form");
 const input = document.getElementById("text-input");
 const meddelandeLista = document.getElementById("meddelanden");
 const counter = document.getElementById("charCount");
-const limit = 4001;
+const limit = 4002;
 const textLimit = document.getElementById("text-limit");
 let textTimeout;
 
@@ -50,22 +50,10 @@ function renderMessage(sender, messageText) {
   meddelandeLista.scrollTop = meddelandeLista.scrollHeight;
 }
 
-form.addEventListener("submit", function (event) {
-  event.preventDefault();
-  const text = input.value.trim();
-  if (!text) return;
-
-  renderMessage(CURRENT_USER, text);
-
-  input.value = "";
-  counter.textContent = `0 / ${limit}`;
-  counter.style.color = "";
-});
-
 input.addEventListener("keydown", function (event) {
   if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
-    form.requestSubmit();
+    dmForm.requestSubmit();
   }
 });
 

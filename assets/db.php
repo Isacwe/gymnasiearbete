@@ -1,7 +1,7 @@
 <?php
 $hostname = "localhost";
-$database = "blewIt";
-$username = "blewIt";
+$database = "bdsalewIt";
+$username = "BlewIt";
 $password = "X3m1X_IBauav1QoO";
 
 try {
