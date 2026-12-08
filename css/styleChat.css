@@ -162,13 +162,15 @@ body {
   padding: 17px 20px;
   box-sizing: border-box;
   resize: none;
+  overflow-y: auto;
+
   border: 1px solid #d0d7e2;
   border-radius: 16px;
   outline: none;
   font-family: monospace;
   font-size: 1rem;
+  line-height: 1.4;
 }
-
 #submit {
   position: relative;
   isolation: isolate;

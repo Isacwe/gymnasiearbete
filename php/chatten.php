@@ -45,6 +45,8 @@ $currentUser = $_SESSION['displayname'] ?? $_SESSION['username'];
         <p id="profile-text">Profile</p>
         <button type="button" id="profile-btn"></button>
       </div>
+      </div id="profile-dropdown" class="hidden">
+
     </div>
   </details>
 </div>
@@ -60,9 +62,8 @@ $currentUser = $_SESSION['displayname'] ?? $_SESSION['username'];
   </div>
 </div>
 
-  <script>
+<script>
     const CURRENT_USER = <?php echo json_encode($currentUser); ?>;
-
     const menu = document.querySelector('.menu');
 
     document.addEventListener('click', function (e) {
@@ -73,16 +74,34 @@ $currentUser = $_SESSION['displayname'] ?? $_SESSION['username'];
 
     const textInput = document.getElementById('text-input');
     const charCount = document.getElementById('charCount');
+    const chatForm = document.getElementById('chatt-form');
 
     function checkMax() {
     charCount.classList.toggle('maxed', textInput.value.length >= 4001);
     }
 
-    textInput.addEventListener('input', checkMax);
-    document.getElementById('chatt-form').addEventListener('submit', function () {
-    setTimeout(checkMax);
+    function autoResize() {
+    textInput.style.height = "56px";
+    textInput.style.height = Math.min(textInput.scrollHeight, 200) + "px";
+    }
+
+    textInput.addEventListener('input', function () {
+    checkMax();
+    autoResize();
     });
-  </script>
+
+    chatForm.addEventListener('submit', function () {
+    setTimeout(() => {
+        textInput.value = "";
+        textInput.style.height = "56px";
+        checkMax();
+    }, 0);
+    });
+
+    textInput.addEventListener('input', function () {
+    this.value = this.value.replace(/(?<!-)--(?!-)/g, '—');
+    });
+</script>
   <script src="../Javascript/dm.js"></script>
 </body>
 </html>
