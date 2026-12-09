@@ -1,6 +1,6 @@
 <?php
 $hostname = "localhost";
-$database = "bdsalewIt";
+$database = "blewIt";
 $username = "BlewIt";
 $password = "X3m1X_IBauav1QoO";
 

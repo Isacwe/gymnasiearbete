@@ -5,14 +5,6 @@ if (!isset($_SESSION['username'])) {
   exit;
 }
 
-if (isset($_POST['submit'])) {
-  $msg = $_POST['text-input'];
-  $channel = "1";
-  if (sendChannelMessage($_SESSION['userId'], $msg, $channel)) {
-  } else {
-    echo "Något gick fel";
-  }
-}
 $currentUser = $_SESSION['displayname'] ?? $_SESSION['username'];
 ?>
 <!DOCTYPE html>
